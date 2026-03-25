@@ -1,0 +1,30 @@
+query RunInput {
+  cart {
+    lines {
+      id
+      quantity
+      attribute(key: "_gift") {
+        key
+        value
+      }
+      cost {
+        totalAmount {
+          amount
+          currencyCode
+        }
+      }
+      merchandise {
+        __typename
+        ... on ProductVariant {
+          id
+          product {
+            metafield(namespace: "meta-discount", key: "disc-list") {
+              value
+              type
+            }
+          }
+        }
+      }
+    }
+  }
+}
